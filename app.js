@@ -64,11 +64,11 @@ document.addEventListener('DOMContentLoaded', () => {
         this.masterGain = this.ctx.createGain();
         this.masterGain.gain.value = this.volume;
 
-        const reverb = this.createTroughReverb(0.95, 3.2);
+        const reverb = this.createTroughReverb(0.85, 3.4);
         const dryGain = this.ctx.createGain();
         const wetGain = this.ctx.createGain();
         dryGain.gain.value = 0.88;
-        wetGain.gain.value = 0.22;
+        wetGain.gain.value = 0.20;
 
         this.masterGain.connect(dryGain);
         this.masterGain.connect(reverb);
@@ -103,12 +103,10 @@ document.addEventListener('DOMContentLoaded', () => {
       return conv;
     }
 
-    // ตีลูกระนาด 1 ครั้ง (ไม้แข็งกระทบไม้ไผ่บง + โอเวอร์โทน 1 : 3.92 : 9.1)
     strikeBar(freq) {
       this.init();
       const now = this.ctx.currentTime;
 
-      // 1. เสียงกังวานหลักของลูกระนาด (Fundamental + Xylophone 4th Partial)
       const oscMain = this.ctx.createOscillator();
       const oscOvertone1 = this.ctx.createOscillator();
       const oscOvertone2 = this.ctx.createOscillator();
@@ -118,7 +116,6 @@ document.addEventListener('DOMContentLoaded', () => {
       oscOvertone2.type = 'sine';
 
       oscMain.frequency.setValueAtTime(freq, now);
-      // ลูกระนาดไม้มีโอเวอร์โทนที่ ~3.92 เท่าของความถี่หลัก (เอกลักษณ์เสียงระนาดเอก)
       oscOvertone1.frequency.setValueAtTime(freq * 3.92, now);
       oscOvertone2.frequency.setValueAtTime(freq * 9.1, now);
 
@@ -126,23 +123,22 @@ document.addEventListener('DOMContentLoaded', () => {
       const gOver1 = this.ctx.createGain();
       const gOver2 = this.ctx.createGain();
 
-      // เสียงทุ้ม-กลางหางเสียงยาวกว่าเสียงสูงเล็กน้อย
-      const decayTime = freq < 350 ? 0.65 : freq < 650 ? 0.48 : 0.34;
+      // หางเสียงกระชับรองรับการตีรัวความเร็วสูง (3x-4x) โดยเสียงไม่ตีกันพร่า
+      const decayTime = freq < 350 ? 0.45 : freq < 650 ? 0.34 : 0.25;
 
       gMain.gain.setValueAtTime(0.001, now);
-      gMain.gain.linearRampToValueAtTime(0.85, now + 0.004);
+      gMain.gain.linearRampToValueAtTime(0.85, now + 0.003);
       gMain.gain.exponentialRampToValueAtTime(0.0001, now + decayTime);
 
       gOver1.gain.setValueAtTime(0.001, now);
       gOver1.gain.linearRampToValueAtTime(0.32, now + 0.002);
-      gOver1.gain.exponentialRampToValueAtTime(0.0001, now + decayTime * 0.35);
+      gOver1.gain.exponentialRampToValueAtTime(0.0001, now + decayTime * 0.32);
 
       gOver2.gain.setValueAtTime(0.001, now);
       gOver2.gain.linearRampToValueAtTime(0.14, now + 0.001);
-      gOver2.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+      gOver2.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
 
-      // 2. เสียงหัวไม้ตีแข็งกระทบเนื้อไม้ไผ่บง (Wooden Mallet Transient)
-      const clickBuf = this.ctx.createBuffer(1, this.ctx.sampleRate * 0.03, this.ctx.sampleRate);
+      const clickBuf = this.ctx.createBuffer(1, this.ctx.sampleRate * 0.025, this.ctx.sampleRate);
       const cData = clickBuf.getChannelData(0);
       for (let i = 0; i < cData.length; i++) {
         cData[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / cData.length, 4);
@@ -156,9 +152,8 @@ document.addEventListener('DOMContentLoaded', () => {
       clickFilter.Q.value = 3.5;
 
       const clickGain = this.ctx.createGain();
-      clickGain.gain.value = 0.55;
+      clickGain.gain.value = 0.56;
 
-      // กรองความกังวานของรางระนาด (Resonator Box Filter)
       const resonator = this.ctx.createBiquadFilter();
       resonator.type = 'peaking';
       resonator.frequency.value = 520;
@@ -183,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
       oscOvertone2.start(now);
       clickSrc.start(now);
 
-      const stopAt = now + decayTime + 0.05;
+      const stopAt = now + decayTime + 0.04;
       oscMain.stop(stopAt);
       oscOvertone1.stop(stopAt);
       oscOvertone2.stop(stopAt);
@@ -207,9 +202,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   // 3. ข้อมูลลูกระนาดเอกทั้ง 21 ลูก (สเกล 7 เสียงเท่าดนตรีไทย)
   // ==========================================================================
-  const C4 = 261.63; // โดกลาง (ลูกที่ 8 ของระนาดเอก)
+  const C4 = 261.63;
   const noteSteps = [
-    // 7 ลูกเสียงต่ำ (จุดล่าง)
     { id: 'ดฺ', char: 'ด', oct: 'low',  step: -7, name: 'โดต่ำ (ลูกที่ 1)' },
     { id: 'รฺ', char: 'ร', oct: 'low',  step: -6, name: 'เรต่ำ (ลูกที่ 2)' },
     { id: 'มฺ', char: 'ม', oct: 'low',  step: -5, name: 'มีต่ำ (ลูกที่ 3)' },
@@ -217,7 +211,6 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'ซฺ', char: 'ซ', oct: 'low',  step: -3, name: 'ซอลต่ำ (ลูกที่ 5)' },
     { id: 'ลฺ', char: 'ล', oct: 'low',  step: -2, name: 'ลาต่ำ (ลูกที่ 6)' },
     { id: 'ทฺ', char: 'ท', oct: 'low',  step: -1, name: 'ทีต่ำ (ลูกที่ 7)' },
-    // 7 ลูกเสียงกลาง
     { id: 'ด',  char: 'ด', oct: 'mid',  step: 0,  name: 'โดกลาง (ลูกที่ 8)' },
     { id: 'ร',  char: 'ร', oct: 'mid',  step: 1,  name: 'เรกลาง (ลูกที่ 9)' },
     { id: 'ม',  char: 'ม', oct: 'mid',  step: 2,  name: 'มีกลาง (ลูกที่ 10)' },
@@ -225,7 +218,6 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'ซ',  char: 'ซ', oct: 'mid',  step: 4,  name: 'ซอลกลาง (ลูกที่ 12)' },
     { id: 'ล',  char: 'ล', oct: 'mid',  step: 5,  name: 'ลากลาง (ลูกที่ 13)' },
     { id: 'ท',  char: 'ท', oct: 'mid',  step: 6,  name: 'ทีกลาง (ลูกที่ 14)' },
-    // 7 ลูกเสียงสูง (จุดบนแดง)
     { id: 'ดํ', char: 'ด', oct: 'high', step: 7,  name: 'โดสูง (ลูกที่ 15)' },
     { id: 'รํ', char: 'ร', oct: 'high', step: 8,  name: 'เรสูง (ลูกที่ 16)' },
     { id: 'มํ', char: 'ม', oct: 'high', step: 9,  name: 'มีสูง (ลูกที่ 17)' },
@@ -240,21 +232,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
 
   const ranadBarsGrid = document.getElementById('ranadBarsGrid');
-  let alternateHand = 'right'; // สลับไม้ตีซ้าย-ขวา
+  let alternateHand = 'right';
 
   function triggerRanadBar(noteObj, handHint = null) {
     if (!noteObj) return;
 
-    // ไฮไลต์ลูกระนาดที่ถูกตี
     document.querySelectorAll('.ranad-bar-btn').forEach(btn => btn.classList.remove('active-bar'));
     const targetBtn = document.querySelector(`.ranad-bar-btn[data-note-id="${noteObj.id}"]`);
     if (targetBtn) {
       targetBtn.classList.add('active-bar');
       clearTimeout(targetBtn._glowTimer);
-      targetBtn._glowTimer = setTimeout(() => targetBtn.classList.remove('active-bar'), 260);
+      targetBtn._glowTimer = setTimeout(() => targetBtn.classList.remove('active-bar'), 180);
     }
 
-    // แสดงมือซ้าย-ขวาที่ตี
     const hand = handHint || alternateHand;
     alternateHand = hand === 'right' ? 'left' : 'right';
 
@@ -270,14 +260,12 @@ document.addEventListener('DOMContentLoaded', () => {
     ranadAudio.strikeBar(noteObj.freq);
   }
 
-  // สร้างลูกระนาดทั้ง 21 ลูกพร้อมความสูงลดหลั่นสมจริง (ลูกที่ 1 ยาวสุด -> ลูกที่ 21 สั้นสุด)
   noteSteps.forEach((bar, idx) => {
     const btn = document.createElement('button');
     btn.className = `ranad-bar-btn oct-${bar.oct}`;
     btn.dataset.noteId = bar.id;
     btn.title = bar.name;
 
-    // ไล่ระดับความสูงจาก 146px (ลูกที่ 1) ลงมาเหลือ 96px (ลูกที่ 21)
     const heightPx = Math.round(146 - (idx * 2.4));
     btn.style.height = `${heightPx}px`;
 
@@ -289,7 +277,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     btn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      // ลูกฝั่งซ้าย (1-10) นิยมตีด้วยมือซ้าย, ฝั่งขวา (11-21) นิยมตีด้วยมือขวา
       const naturalHand = bar.barNum <= 10 ? 'left' : 'right';
       triggerRanadBar(bar, naturalHand);
     });
@@ -297,7 +284,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ranadBarsGrid.appendChild(btn);
   });
 
-  // รองรับกดคีย์บอร์ด A S D F G H J ตีลูกระนาดเสียงกลาง (ด ร ม ฟ ซ ล ท)
   const keyMap = { a: 'ด', s: 'ร', d: 'ม', f: 'ฟ', g: 'ซ', h: 'ล', j: 'ท', k: 'ดํ', l: 'รํ', ';': 'มํ' };
   window.addEventListener('keydown', (e) => {
     if (e.repeat) return;
@@ -309,7 +295,62 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================================================
-  // 4. โน้ตเพลงเชิดต่อตัว (ทางระนาดเอก — จังหวะกระชับ รัวเก็บ และลูกตก)
+  // 4. ระบบควบคุมความเร็ว (เริ่มต้น 3.0x = เร็วกว่าเดิม 3 เท่า, ปรับสดขณะเล่นได้)
+  // ==========================================================================
+  const BASE_BEAT_MS = 210; // ความเร็วฐาน 1.0x = 210ms -> 3.0x = 70ms ต่อจังหวะย่อย
+  let speedMultiplier = 3.0;
+  let songTimer = null;
+  let beatPointer = 0;
+
+  const speedSlider = document.getElementById('speedSlider');
+  const speedMultiplierLabel = document.getElementById('speedMultiplierLabel');
+  const playSongBtn = document.getElementById('playSongBtn');
+
+  function getBeatIntervalMs() {
+    return Math.max(35, Math.round(BASE_BEAT_MS / speedMultiplier));
+  }
+
+  function setSpeedMultiplier(newSpeed) {
+    speedMultiplier = Math.max(0.5, Math.min(4.5, Math.round(newSpeed * 100) / 100));
+    speedSlider.value = speedMultiplier;
+    speedMultiplierLabel.textContent = `${speedMultiplier.toFixed(speedMultiplier % 1 === 0 ? 1 : 2)}x`;
+
+    // อัปเดตไฮไลต์ปุ่ม Preset 1x / 2x / 3x / 4x
+    document.querySelectorAll('.preset-speed-btn').forEach(btn => {
+      const pVal = parseFloat(btn.dataset.speed);
+      btn.classList.toggle('active', Math.abs(pVal - speedMultiplier) < 0.01);
+    });
+
+    if (songTimer) {
+      // หากกำลังตีเพลงอยู่ ให้รีสตาร์ทตัวจับเวลาด้วยความเร็วใหม่ทันทีโดยไม่สะดุด
+      clearInterval(songTimer);
+      songTimer = setInterval(tickSongBeat, getBeatIntervalMs());
+      playSongBtn.textContent = `⏸ กำลังตี (${speedMultiplier.toFixed(1)}x)...`;
+    } else {
+      playSongBtn.textContent = `▶ ตีเพลงอัตโนมัติ (${speedMultiplier.toFixed(1)}x)`;
+    }
+  }
+
+  speedSlider.addEventListener('input', (e) => {
+    setSpeedMultiplier(parseFloat(e.target.value));
+  });
+
+  document.getElementById('slowerBtn').addEventListener('click', () => {
+    setSpeedMultiplier(speedMultiplier - 0.25);
+  });
+
+  document.getElementById('fasterBtn').addEventListener('click', () => {
+    setSpeedMultiplier(speedMultiplier + 0.25);
+  });
+
+  document.querySelectorAll('.preset-speed-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setSpeedMultiplier(parseFloat(btn.dataset.speed));
+    });
+  });
+
+  // ==========================================================================
+  // 5. โน้ตเพลงเชิดต่อตัว (ทางระนาดเอก)
   // ==========================================================================
   const choetTorTuaSections = [
     {
@@ -362,15 +403,12 @@ document.addEventListener('DOMContentLoaded', () => {
           span.textContent = isRest ? '-' : noteObj.char;
 
           measureEl.appendChild(span);
-          // จังหวะย่อยคู่ (0, 2) ตีด้วยมือซ้าย / จังหวะย่อยคี่ (1, 3) ตีด้วยมือขวา (จังหวะตก)
           const preferredHand = beatIdx % 2 === 0 ? 'left' : 'right';
           timelineBeats.push({ charEl: span, measureEl, note: noteObj, isRest, preferredHand });
         });
 
-        // คลิกที่ห้องเพลงเพื่อดูการตีลูกระนาดทีละตัวในห้องนั้น
         measureEl.addEventListener('click', () => {
           stopAutoSong();
-          const tempoMs = parseInt(document.getElementById('tempoSelect').value, 10) || 210;
           const startIdx = timelineBeats.findIndex(b => b.measureEl === measureEl);
           if (startIdx === -1) return;
 
@@ -396,7 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
           };
 
           runStep();
-          const previewTimer = setInterval(runStep, tempoMs);
+          const previewTimer = setInterval(runStep, getBeatIntervalMs());
         });
 
         rowDiv.appendChild(measureEl);
@@ -407,11 +445,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================================================
-  // 5. ระบบตีเพลงอัตโนมัติ (Auto-Play)
+  // 6. ระบบตีเพลงอัตโนมัติ (Auto-Play ความเร็ว 3 เท่า)
   // ==========================================================================
-  let songTimer = null;
-  let beatPointer = 0;
-
   function stopAutoSong() {
     if (songTimer) {
       clearInterval(songTimer);
@@ -421,41 +456,40 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.measure-cell').forEach(el => el.classList.remove('active-measure'));
     document.getElementById('leftHandBadge').classList.remove('striking');
     document.getElementById('rightHandBadge').classList.remove('striking');
-    document.getElementById('playSongBtn').textContent = '▶ ตีเพลงอัตโนมัติ';
+    playSongBtn.textContent = `▶ ตีเพลงอัตโนมัติ (${speedMultiplier.toFixed(1)}x)`;
   }
 
-  document.getElementById('playSongBtn').addEventListener('click', () => {
+  function tickSongBeat() {
+    if (beatPointer >= timelineBeats.length) {
+      stopAutoSong();
+      return;
+    }
+
+    document.querySelectorAll('.beat-char').forEach(el => el.classList.remove('active-beat'));
+    document.querySelectorAll('.measure-cell').forEach(el => el.classList.remove('active-measure'));
+
+    const b = timelineBeats[beatPointer];
+    b.measureEl.classList.add('active-measure');
+    b.charEl.classList.add('active-beat');
+
+    if (b.note) {
+      triggerRanadBar(b.note, b.preferredHand);
+    }
+
+    beatPointer++;
+  }
+
+  playSongBtn.addEventListener('click', () => {
     if (songTimer) {
       stopAutoSong();
       return;
     }
 
-    const tempoMs = parseInt(document.getElementById('tempoSelect').value, 10) || 210;
-    document.getElementById('playSongBtn').textContent = '⏸ กำลังตี...';
+    playSongBtn.textContent = `⏸ กำลังตี (${speedMultiplier.toFixed(1)}x)...`;
     beatPointer = 0;
 
-    const tick = () => {
-      if (beatPointer >= timelineBeats.length) {
-        stopAutoSong();
-        return;
-      }
-
-      document.querySelectorAll('.beat-char').forEach(el => el.classList.remove('active-beat'));
-      document.querySelectorAll('.measure-cell').forEach(el => el.classList.remove('active-measure'));
-
-      const b = timelineBeats[beatPointer];
-      b.measureEl.classList.add('active-measure');
-      b.charEl.classList.add('active-beat');
-
-      if (b.note) {
-        triggerRanadBar(b.note, b.preferredHand);
-      }
-
-      beatPointer++;
-    };
-
-    tick();
-    songTimer = setInterval(tick, tempoMs);
+    tickSongBeat();
+    songTimer = setInterval(tickSongBeat, getBeatIntervalMs());
   });
 
   document.getElementById('stopSongBtn').addEventListener('click', stopAutoSong);
