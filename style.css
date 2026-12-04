@@ -16,7 +16,6 @@
   --wood-dark: #451a03;
   --wood-mid: #92400e;
   --wood-light: #d97706;
-  --wood-highlight: #f59e0b;
 }
 
 [data-theme="phosphor"] {
@@ -198,7 +197,6 @@ body {
   gap: 11px;
 }
 
-/* ล็อกแผงผืนระนาดไว้ด้านบนขณะเลื่อนดูโน้ตเพลง เพื่อให้เห็นคู่กันตลอดเวลา */
 .ranad-instrument-panel {
   position: sticky;
   top: 52px;
@@ -263,7 +261,7 @@ body {
 }
 
 /* ============================================================
-   รางระนาดเอก 21 ลูก (จำลองความยาวลูกระนาดจากซ้ายยาวไปขวาป้อม)
+   รางระนาดเอก 21 ลูก
    ============================================================ */
 .ranad-trough-wrap {
   background: var(--bg-inset);
@@ -296,7 +294,7 @@ body {
   gap: 5px;
   flex: 1;
   min-width: 780px;
-  height: 156px;
+  height: 152px;
 }
 
 .ranad-bar-btn {
@@ -311,7 +309,7 @@ body {
   justify-content: space-between;
   padding: 8px 2px;
   position: relative;
-  transition: transform 0.06s ease, box-shadow 0.08s ease;
+  transition: transform 0.05s ease, box-shadow 0.06s ease;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
 }
 
@@ -329,7 +327,6 @@ body {
   z-index: 5;
 }
 
-/* เชือกร้อยผืนระนาดด้านบนและล่าง */
 .bar-cord {
   width: 6px;
   height: 6px;
@@ -346,7 +343,6 @@ body {
   padding: 4px 0;
 }
 
-/* จุดแดงด้านบน = เสียงสูง */
 .ranad-bar-btn.oct-high .bar-note-label::before {
   content: "";
   position: absolute;
@@ -359,7 +355,6 @@ body {
   background: var(--high-red);
 }
 
-/* จุดเหลืองด้านล่าง = เสียงต่ำ */
 .ranad-bar-btn.oct-low .bar-note-label::after {
   content: "";
   position: absolute;
@@ -412,7 +407,7 @@ body {
 }
 
 /* ============================================================
-   SHEET PANEL: โน้ตเพลงเชิดต่อตัว
+   SHEET PANEL & SPEED CONTROL GROUP
    ============================================================ */
 .sheet-header-row {
   display: flex;
@@ -420,7 +415,7 @@ body {
   align-items: flex-end;
   flex-wrap: wrap;
   gap: 10px;
-  padding-bottom: 8px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -433,7 +428,7 @@ body {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
 }
 
 .btn-play {
@@ -458,24 +453,90 @@ body {
   cursor: pointer;
 }
 
-.speed-box {
+/* กล่องปุ่มปรับความเร็วครบชุด */
+.speed-control-group {
   background: var(--bg-inset);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 4px 8px;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn-step-speed {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  padding: 6px 10px;
-  border-radius: 8px;
-  font-size: 0.78rem;
-  color: var(--text-muted);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-step-speed:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.speed-slider-wrap {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  font-size: 0.76rem;
 }
 
-.speed-box select {
-  background: transparent;
-  color: var(--text-primary);
-  border: none;
+.speed-title {
+  color: var(--text-muted);
+}
+
+.speed-slider-wrap input[type="range"] {
+  width: 78px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+#speedMultiplierLabel {
+  font-family: 'Courier New', monospace;
+  color: var(--accent);
+  font-size: 0.84rem;
+  min-width: 36px;
+}
+
+.speed-presets {
+  display: inline-flex;
+  gap: 3px;
+  border-left: 1px solid var(--border-subtle);
+  padding-left: 6px;
+}
+
+.preset-speed-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-family: 'Courier New', monospace;
+  font-size: 0.72rem;
   font-weight: 800;
-  outline: none;
+  padding: 3px 7px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.preset-speed-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.preset-speed-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-contrast);
 }
 
 .song-sheet-container {
