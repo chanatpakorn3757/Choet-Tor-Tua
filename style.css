@@ -1,0 +1,589 @@
+:root, [data-theme="abyssal"] {
+  --bg-base: #03060e;
+  --bg-surface: #071022;
+  --bg-card: #0c1933;
+  --bg-inset: #030814;
+  --border-subtle: rgba(148, 163, 184, 0.18);
+  --border-strong: rgba(56, 189, 248, 0.55);
+  --text-primary: #f8fafc;
+  --text-body: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-contrast: #03060e;
+  --accent-soft: rgba(56, 189, 248, 0.15);
+  --high-red: #f43f5e;
+  --low-amber: #fbbf24;
+  --wood-dark: #451a03;
+  --wood-mid: #92400e;
+  --wood-light: #d97706;
+  --wood-highlight: #f59e0b;
+}
+
+[data-theme="phosphor"] {
+  --bg-base: #040906;
+  --bg-surface: #09140d;
+  --bg-card: #0e1f15;
+  --bg-inset: #020604;
+  --border-subtle: rgba(74, 222, 128, 0.18);
+  --border-strong: rgba(74, 222, 128, 0.55);
+  --text-primary: #f0fdf4;
+  --text-body: #bbf7d0;
+  --text-muted: #6ee7b7;
+  --accent: #4ade80;
+  --accent-contrast: #03060e;
+  --accent-soft: rgba(74, 222, 128, 0.15);
+}
+
+[data-theme="amber"] {
+  --bg-base: #0a0704;
+  --bg-surface: #140e09;
+  --bg-card: #1f160e;
+  --bg-inset: #060402;
+  --border-subtle: rgba(251, 191, 36, 0.18);
+  --border-strong: rgba(251, 191, 36, 0.55);
+  --text-primary: #fffbeb;
+  --text-body: #fde68a;
+  --text-muted: #d6b88d;
+  --accent: #fbbf24;
+  --accent-contrast: #03060e;
+  --accent-soft: rgba(251, 191, 36, 0.15);
+}
+
+[data-theme="titanium"] {
+  --bg-base: #e2e8f0;
+  --bg-surface: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-inset: #f1f5f9;
+  --border-subtle: rgba(15, 23, 42, 0.14);
+  --border-strong: rgba(2, 132, 199, 0.6);
+  --text-primary: #0f172a;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --accent: #0284c7;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(2, 132, 199, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOP HEADER */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.brand-group, .header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.brand h1 {
+  font-family: 'Courier New', monospace;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.topic-pill {
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.audio-source-badge {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.btn-nav {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.volume-pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 10px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.volume-pill input[type="range"] {
+  width: 74px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+#volumeLabel {
+  font-family: 'Courier New', monospace;
+  font-weight: 800;
+  min-width: 36px;
+}
+
+/* CONTAINER */
+.ranad-container {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 12px 14px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 15px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+/* ล็อกแผงผืนระนาดไว้ด้านบนขณะเลื่อนดูโน้ตเพลง เพื่อให้เห็นคู่กันตลอดเวลา */
+.ranad-instrument-panel {
+  position: sticky;
+  top: 52px;
+  z-index: 30;
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.sec-kicker {
+  display: block;
+  font-family: 'Courier New', monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.panel-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.panel-top-row h2 {
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.active-strike-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.note-status-pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 99px;
+}
+
+.hand-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.hand-badge.striking {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+/* ============================================================
+   รางระนาดเอก 21 ลูก (จำลองความยาวลูกระนาดจากซ้ายยาวไปขวาป้อม)
+   ============================================================ */
+.ranad-trough-wrap {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  padding: 12px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.trough-ends {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 10px 4px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.ranad-bars-grid {
+  display: grid;
+  grid-template-columns: repeat(21, minmax(36px, 1fr));
+  align-items: center;
+  gap: 5px;
+  flex: 1;
+  min-width: 780px;
+  height: 156px;
+}
+
+.ranad-bar-btn {
+  background: linear-gradient(180deg, var(--wood-light), var(--wood-mid) 50%, var(--wood-dark));
+  border: 1.5px solid #fbbf2466;
+  border-radius: 6px;
+  color: #fffbeb;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 2px;
+  position: relative;
+  transition: transform 0.06s ease, box-shadow 0.08s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.ranad-bar-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.ranad-bar-btn.active-bar {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: #ffffff;
+  transform: scale(1.06);
+  box-shadow: 0 0 18px var(--accent);
+  z-index: 5;
+}
+
+/* เชือกร้อยผืนระนาดด้านบนและล่าง */
+.bar-cord {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1c0a00;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.bar-note-label {
+  position: relative;
+  font-size: 0.92rem;
+  font-weight: 900;
+  line-height: 1;
+  padding: 4px 0;
+}
+
+/* จุดแดงด้านบน = เสียงสูง */
+.ranad-bar-btn.oct-high .bar-note-label::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--high-red);
+}
+
+/* จุดเหลืองด้านล่าง = เสียงต่ำ */
+.ranad-bar-btn.oct-low .bar-note-label::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--low-amber);
+}
+
+.ranad-bar-btn.active-bar .bar-note-label::before,
+.ranad-bar-btn.active-bar .bar-note-label::after {
+  background: var(--accent-contrast);
+}
+
+.bar-index-num {
+  font-family: 'Courier New', monospace;
+  font-size: 0.62rem;
+  opacity: 0.8;
+}
+
+.ranad-guide-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.74rem;
+  color: var(--text-body);
+}
+
+.dot-legend {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.dot-legend.low { background: var(--low-amber); }
+.dot-legend.mid { background: var(--text-primary); }
+.dot-legend.high { background: var(--high-red); }
+
+.tip-right {
+  margin-left: auto;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ============================================================
+   SHEET PANEL: โน้ตเพลงเชิดต่อตัว
+   ============================================================ */
+.sheet-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sheet-header-row h2 {
+  font-size: 1.2rem;
+  font-weight: 900;
+}
+
+.sheet-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.btn-play {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-stop {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.speed-box {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.speed-box select {
+  background: transparent;
+  color: var(--text-primary);
+  border: none;
+  font-weight: 800;
+  outline: none;
+}
+
+.song-sheet-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section-pill {
+  align-self: flex-start;
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 3px 11px;
+  border-radius: 6px;
+  margin-top: 4px;
+}
+
+.sheet-row {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+
+.measure-cell {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  transition: border-color 0.12s ease;
+}
+
+.measure-cell:hover {
+  border-color: var(--accent);
+}
+
+.measure-cell.active-measure {
+  border-color: var(--accent);
+  background: var(--bg-card);
+}
+
+.beat-char {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 24px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  border-radius: 4px;
+}
+
+.beat-char.oct-high {
+  color: var(--high-red);
+}
+
+.beat-char.oct-high::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: var(--high-red);
+}
+
+.beat-char.oct-low {
+  color: var(--low-amber);
+}
+
+.beat-char.oct-low::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: var(--low-amber);
+}
+
+.beat-char.is-rest {
+  color: var(--text-muted);
+  font-weight: normal;
+}
+
+.beat-char.active-beat {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.beat-char.active-beat.oct-high::before,
+.beat-char.active-beat.oct-low::after {
+  background: var(--accent-contrast);
+}
+
+@media (max-width: 820px) {
+  .sheet-row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .tip-right {
+    margin-left: 0;
+  }
+}
