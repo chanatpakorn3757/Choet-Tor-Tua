@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>SEIKO // MUSIC — เชิดต่อตัว (ระนาดเอก) • RANAD LAB</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23040811'/%3E%3Cpath d='M25 14 L28.5 23.5 L38 27 L28.5 30.5 L25 40 L21.5 30.5 L12 27 L21.5 23.5 Z' fill='%2338bdf8'/%3E%3Ctext x='54' y='73' font-family='monospace' font-weight='900' font-size='44' fill='%23f8fafc' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -58,28 +58,26 @@
         </div>
       </div>
 
-      <!-- รางระนาดเอกพร้อมลูกระนาด 21 ลูกเรียงจากเสียงต่ำ (ซ้าย) ไปเสียงสูง (ขวา) -->
+      <!-- รางระนาดเอกพร้อมลูกระนาด 21 ลูก -->
       <div class="ranad-trough-wrap">
         <div class="trough-ends left-end" title="โขนระนาดฝั่งเสียงต่ำ">เสียงต่ำ</div>
 
-        <div class="ranad-bars-grid" id="ranadBarsGrid">
-          <!-- ลูกระนาด 21 ลูกถูกสร้างผ่าน app.js -->
-        </div>
+        <div class="ranad-bars-grid" id="ranadBarsGrid"></div>
 
         <div class="trough-ends right-end" title="โขนระนาดฝั่งเสียงสูง">เสียงสูง</div>
       </div>
 
       <!-- คำแนะนำการตีระนาดและสัญลักษณ์เสียง -->
       <div class="ranad-guide-strip">
-        <span><i class="dot-legend low"></i> จุดล่าง (เช่น <strong>ซฺ ลฺ ทฺ</strong>) = เสียงต่ำ</span>
+        <span><i class="dot-legend low"></i> จุดล่าง (<strong>ซฺ ลฺ ทฺ</strong>) = เสียงต่ำ</span>
         <span><i class="dot-legend mid"></i> ไม่มีจุด (<strong>ด ร ม ฟ ซ ล ท</strong>) = เสียงกลาง</span>
         <span><i class="dot-legend high"></i> จุดบนแดง (<strong>ดํ รํ มํ ฟํ ซํ</strong>) = เสียงสูง</span>
-        <span class="tip-right" id="strikeTipText">💡 คลิกที่ห้องโน้ตด้านล่างเพื่อดูจังหวะการสลับไม้ตีซ้าย-ขวา</span>
+        <span class="tip-right">💡 ปรับความเร็วได้ทันทีขณะกำลังตีเพลงอัตโนมัติ</span>
       </div>
     </section>
 
     <!-- ============================================================
-         ส่วนล่าง: โน้ตเพลงเชิดต่อตัว (ซิงก์กับผืนระนาดด้านบนทันที)
+         ส่วนล่าง: โน้ตเพลงเชิดต่อตัว + ชุดปุ่มควบคุมความเร็ว 3x (เรียลไทม์)
          ============================================================ -->
     <section class="panel-card sheet-panel">
       <div class="sheet-header-row">
@@ -89,16 +87,28 @@
         </div>
 
         <div class="sheet-controls">
-          <button class="btn-play" id="playSongBtn">▶ ตีเพลงอัตโนมัติ</button>
+          <button class="btn-play" id="playSongBtn">▶ ตีเพลงอัตโนมัติ (3.0x)</button>
           <button class="btn-stop" id="stopSongBtn">■ หยุด</button>
-          <label class="speed-box">
-            <span>ความเร็ว:</span>
-            <select id="tempoSelect">
-              <option value="320">ช้า (ฝึกแกะทาง)</option>
-              <option value="210" selected>ปานกลาง (เชิด)</option>
-              <option value="145">เร็ว (เชิดรัว)</option>
-            </select>
-          </label>
+
+          <!-- แผงควบคุมความเร็วแบบครบชุด (ปุ่มลด/เพิ่ม + สไลเดอร์ + ปุ่มลัด) -->
+          <div class="speed-control-group" title="ปรับความเร็วในการตีระนาด">
+            <button class="btn-step-speed" id="slowerBtn" title="ลดความเร็วลง (-0.25x)">−</button>
+
+            <div class="speed-slider-wrap">
+              <span class="speed-title">ความเร็ว:</span>
+              <input type="range" id="speedSlider" min="0.5" max="4.5" step="0.25" value="3.0">
+              <strong id="speedMultiplierLabel">3.0x</strong>
+            </div>
+
+            <button class="btn-step-speed" id="fasterBtn" title="เพิ่มความเร็วขึ้น (+0.25x)">+</button>
+
+            <div class="speed-presets">
+              <button class="preset-speed-btn" data-speed="1.0">1x</button>
+              <button class="preset-speed-btn" data-speed="2.0">2x</button>
+              <button class="preset-speed-btn active" data-speed="3.0">3x</button>
+              <button class="preset-speed-btn" data-speed="4.0">4x</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -108,6 +118,6 @@
 
   </main>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
