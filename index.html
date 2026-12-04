@@ -1,1 +1,113 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="abyssal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SEIKO // MUSIC — เชิดต่อตัว (ระนาดเอก) • RANAD LAB</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23040811'/%3E%3Cpath d='M25 14 L28.5 23.5 L38 27 L28.5 30.5 L25 40 L21.5 30.5 L12 27 L21.5 23.5 Z' fill='%2338bdf8'/%3E%3Ctext x='54' y='73' font-family='monospace' font-weight='900' font-size='44' fill='%23f8fafc' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
 
+  <!-- TOP HEADER BAR -->
+  <header class="app-header">
+    <div class="brand-group">
+      <a class="btn-nav" href="https://chanatpakorn3757.github.io/SeikoKam/" title="กลับหน้าหลัก SEIKOLEARN">
+        ◀ SEIKO
+      </a>
+      <div class="brand">
+        <h1>SEIKO // MUSIC <span class="topic-pill">เชิดต่อตัว • RANAD EK LAB</span></h1>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="audio-source-badge" title="สเกล 7 เสียงเท่าดนตรีไทย (Thai 7-Tone Equidistant Tuning)">
+        🎶 ระนาดเอกไม้ไผ่บง • Thai 7-Tone
+      </div>
+
+      <!-- แถบปรับระดับเสียง 0% - 150% -->
+      <div class="volume-pill">
+        <span id="volIcon">🔊</span>
+        <input type="range" id="volumeSlider" min="0" max="150" value="100" title="ปรับระดับเสียงระนาด (สูงสุด 150%)">
+        <span id="volumeLabel">100%</span>
+      </div>
+
+      <button class="btn-nav" id="themeBtn" title="เปลี่ยนธีมสี">
+        <span class="theme-dot"></span>
+        <span id="themeLabel">ABYSSAL</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="ranad-container">
+
+    <!-- ============================================================
+         ส่วนบน (Sticky): ผืนระนาดเอก 21 ลูก + แสดงตำแหน่งไม้ตีซ้าย-ขวาพร้อมโน้ต
+         ============================================================ -->
+    <section class="panel-card ranad-instrument-panel">
+      <div class="panel-top-row">
+        <div>
+          <span class="sec-kicker">RANAD EK (21 WOODEN BARS) // กดตีลูกระนาดหรือใช้คีย์บอร์ด</span>
+          <h2>ผืนระนาดเอก — เพลงเชิดต่อตัว</h2>
+        </div>
+
+        <div class="active-strike-info">
+          <span class="hand-badge left" id="leftHandBadge">มือซ้าย: พร้อม</span>
+          <span class="note-status-pill" id="currentNoteDisplay">ลูกระนาด: ซ (ซอลกลาง)</span>
+          <span class="hand-badge right" id="rightHandBadge">มือขวา: พร้อม</span>
+        </div>
+      </div>
+
+      <!-- รางระนาดเอกพร้อมลูกระนาด 21 ลูกเรียงจากเสียงต่ำ (ซ้าย) ไปเสียงสูง (ขวา) -->
+      <div class="ranad-trough-wrap">
+        <div class="trough-ends left-end" title="โขนระนาดฝั่งเสียงต่ำ">เสียงต่ำ</div>
+
+        <div class="ranad-bars-grid" id="ranadBarsGrid">
+          <!-- ลูกระนาด 21 ลูกถูกสร้างผ่าน app.js -->
+        </div>
+
+        <div class="trough-ends right-end" title="โขนระนาดฝั่งเสียงสูง">เสียงสูง</div>
+      </div>
+
+      <!-- คำแนะนำการตีระนาดและสัญลักษณ์เสียง -->
+      <div class="ranad-guide-strip">
+        <span><i class="dot-legend low"></i> จุดล่าง (เช่น <strong>ซฺ ลฺ ทฺ</strong>) = เสียงต่ำ</span>
+        <span><i class="dot-legend mid"></i> ไม่มีจุด (<strong>ด ร ม ฟ ซ ล ท</strong>) = เสียงกลาง</span>
+        <span><i class="dot-legend high"></i> จุดบนแดง (<strong>ดํ รํ มํ ฟํ ซํ</strong>) = เสียงสูง</span>
+        <span class="tip-right" id="strikeTipText">💡 คลิกที่ห้องโน้ตด้านล่างเพื่อดูจังหวะการสลับไม้ตีซ้าย-ขวา</span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ส่วนล่าง: โน้ตเพลงเชิดต่อตัว (ซิงก์กับผืนระนาดด้านบนทันที)
+         ============================================================ -->
+    <section class="panel-card sheet-panel">
+      <div class="sheet-header-row">
+        <div>
+          <span class="sec-kicker">THAI CLASSICAL ACTION TUNE // เพลงหน้าพาทย์ประกอบการแสดง</span>
+          <h2>โน้ตเพลงเชิดต่อตัว (ทางระนาดเอก)</h2>
+        </div>
+
+        <div class="sheet-controls">
+          <button class="btn-play" id="playSongBtn">▶ ตีเพลงอัตโนมัติ</button>
+          <button class="btn-stop" id="stopSongBtn">■ หยุด</button>
+          <label class="speed-box">
+            <span>ความเร็ว:</span>
+            <select id="tempoSelect">
+              <option value="320">ช้า (ฝึกแกะทาง)</option>
+              <option value="210" selected>ปานกลาง (เชิด)</option>
+              <option value="145">เร็ว (เชิดรัว)</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- ตารางโน้ตเพลงเชิดต่อตัว -->
+      <div class="song-sheet-container" id="songSheetGrid"></div>
+    </section>
+
+  </main>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
